@@ -2,7 +2,7 @@
 
 국민대학교 **4-1 다학제간 캡스톤 디자인** 프로젝트입니다. Siemens Simcenter **Prescan 2022.3.0** + **MATLAB/Simulink**를 이용해, 경로(Path)나 Driver Model 없이 **센서 입력만으로 스스로 주행하는 자율주행 제어 로직**을 구현했습니다.
 
-- 기간: 2025.03 ~ 2025.07 (원 일정에서 연장)
+- 기간: 2025.04 ~ 2025.06
 - 소속: 국민대학교 (Kookmin University Smart Embedded System Lab)
 - 차량: Audi A3 / 센서: Monochrome Camera, Radar
 
@@ -16,13 +16,13 @@
 |---|---|
 | ![lane keeping](images/demo_01_lane_keeping.jpg) | ![curve](images/demo_02_curve.jpg) |
 
-| 신호등(Event 2) 접근 | 주차(Parking) 접근 |
+| AEB 긴급 정지 (Event 1) | 신호등 인지 정지 (Event 2) |
 |---|---|
-| ![traffic light](images/demo_03_traffic_light_stop.jpg) | ![parking](images/demo_04_parking_approach.jpg) |
+| ![aeb slowdown](images/demo_aeb_slowdown.jpg) | ![traffic light](images/demo_03_traffic_light_stop.jpg) |
 
-| AEB 긴급 정지 (어린이 인지) | 주차 근접 (Steer 100%, 0.1m) |
+| 주차(Parking) 접근 | 주차 근접 (Steer 100%, 0.1m) |
 |---|---|
-| ![aeb slowdown](images/demo_aeb_slowdown.jpg) | ![parking closeup](images/demo_parking_closeup.jpg) |
+| ![parking approach](images/demo_04_parking_approach.jpg) | ![parking closeup](images/demo_parking_closeup.jpg) |
 
 ## 구현 기능
 
@@ -34,7 +34,7 @@
 
 <img src="images/lkas_hough_transform.png" width="700"/>
 
-Prescan에서 제공하는 LKAS 전용 블록을 쓰지 않고, **Hough Transform**으로 직접 차선을 검출해 조향(steer)값을 산출하도록 설계했습니다. Camera → 이진화(BW) → Hough Transform(Hough/Theta/Rho) → Peak Detection → Embedded MATLAB Function으로 라인을 추출하고 차선을 유지하는 구조입니다.
+Simulink 블록을 이용해 **Hough Transform** 기반으로 차선을 직접 검출하고 조향(steer)값을 산출하도록 구현했습니다. Camera → 이진화(BW) → Hough Transform(Hough/Theta/Rho) → Peak Detection → Embedded MATLAB Function 순으로 라인을 추출해 차선을 유지합니다.
 
 ### 2. AEB(긴급제동) & 신호 인지 정지 & 자율주차
 
@@ -58,6 +58,6 @@ Prescan에서 제공하는 LKAS 전용 블록을 쓰지 않고, **Hough Transfor
 
 > 원본 Prescan 프로젝트(`.pb`/`.pex`/`.slx`)는 Prescan 라이선스 없이는 실행이 불가능해 이 저장소에는 포함하지 않았습니다. 위 이미지·영상은 실제 시뮬레이션 결과물입니다.
 
-## 팀
+## 담당 역할
 
-국민대학교 4조 — 다학제간 캡스톤 디자인
+LKAS 구현
