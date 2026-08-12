@@ -25,17 +25,17 @@
 
 ### 1. LKAS — 차선유지보조
 
-![LKAS 서브시스템](images/lkas_subsystem.png)
+![LKAS 서브시스템](images/lkas_hough_transform.png)
 
 Simulink 블록을 이용해 Hough Transform 기반으로 차선을 직접 검출하고 조향(steer)값을 산출하도록 구현했습니다. Camera → 이진화(BW) → Hough Transform(Hough/Theta/Rho) → Peak Detection → Embedded MATLAB Function 순으로 라인을 추출해 차선을 유지합니다.
 
 ### 2. AEB(긴급제동) & 신호 인지 정지 & 자율주차
 
-![AEB/자율주차 로직](images/aeb_parking_logic.png)
+![AEB/자율주차 로직](images/aeb_traffic_if_else_logic.png)
 
 신호등 인지·AEB 긴급 정지는 if-else 블록으로 액셀(Throttle)·브레이크(Brake) 제어를 분리 구현했고, 액셀과 브레이크가 동시에 동작하는 일이 없도록 설계했습니다. 이 if-else 블록 내부에 else-if로 자율주차 기능까지 함께 구현했습니다.
 
-![신호등 인지 로직](images/traffic_light_logic.png)
+![신호등 인지 로직](images/redlight_if_else_logic.png)
 
 빨간불(Red_Light) 인식 시에는 별도의 if-else 블록으로 브레이크 신호를 보내 정지시킵니다.
 
